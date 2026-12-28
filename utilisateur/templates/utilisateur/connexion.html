@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Sunu Avenir</title>
+
+    <link rel="stylesheet" href="{% static 'utilisateur/connexion.css' %}">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <h1>SUNU AVENIR</h1>
+            <p class="subtitle">Bienvenue dans votre espace professionnel</p>
+
+            <h2>Se connecter</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+                <label>Adresse email</label>
+                <input type="email" name="email"
+                       placeholder="Entrez votre adresse email" required>
+
+                <label>Mot de passe</label>
+                <input type="password" name="mot_de_passe"
+                       placeholder="Entrez votre mot de passe" required>
+
+                <button type="submit">Se connecter</button>
+            </form>
+
+            <p class="back-home">
+                <a href="{% url 'liste_offres' %}">← Retour à l'accueil</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

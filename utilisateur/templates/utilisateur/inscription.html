@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Sunu Avenir</title>
+    <link rel="stylesheet" href="{% static 'utilisateur/inscription.css' %}">
+</head>
+<body>
+
+    <div class="register-container">
+        <div class="register-box">
+
+            <h1>SUNU AVENIR</h1>
+            <p class="subtitle">Construisons ensemble votre avenir professionnel</p>
+
+            <h2>Créer un compte</h2>
+
+            {% if erreur %}
+                <p class="error-message">{{ erreur }}</p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Nom complet</label>
+                <input type="text" name="nom" placeholder="Entrez votre nom complet" required>
+
+                <label>Adresse email</label>
+                <input type="email" name="email" placeholder="Entrez votre adresse email" required>
+
+                <label>Mot de passe</label>
+                <input type="password" name="mot_de_passe" placeholder="Choisissez un mot de passe" required>
+
+                <label>Âge</label>
+                <input type="number" name="age" placeholder="Entrez votre âge" required>
+
+                <label>Type de compte</label>
+                <select name="profil" id="profil" required>
+                    <option value="">Choisir un profil</option>
+                    <option value="etudiant">Étudiant</option>
+                    <option value="entreprise">Entreprise</option>
+                </select>
+
+                <div id="etudiant-fields" class="extra-fields" style="display: none;">
+                    <h3>Informations étudiant</h3>
+
+                    <label>Formation</label>
+                    <input type="text" name="formation">
+
+                    <label>Compétences</label>
+                    <textarea name="competences" rows="3"></textarea>
+                </div>
+
+                <div id="entreprise-fields" class="extra-fields" style="display: none;">
+                    <h3>Informations entreprise</h3>
+
+                    <label>Nom de l'entreprise</label>
+                    <input type="text" name="nom_entreprise">
+
+                    <label>Secteur d'activité</label>
+                    <input type="text" name="secteur">
+
+                    <label>Description</label>
+                    <textarea name="description" rows="3"></textarea>
+                </div>
+
+                <button type="submit">Créer mon compte</button>
+            </form>
+
+            <p class="back-home">
+                <a href="{% url 'liste_offres' %}">← Retour à l'accueil</a>
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+        const profil = document.getElementById('profil');
+        const etudiant = document.getElementById('etudiant-fields');
+        const entreprise = document.getElementById('entreprise-fields');
+
+        profil.addEventListener('change', function() {
+            etudiant.style.display = 'none';
+            entreprise.style.display = 'none';
+
+            if (profil.value === 'etudiant') {
+                etudiant.style.display = 'block';
+            } else if (profil.value === 'entreprise') {
+                entreprise.style.display = 'block';
+            }
+        });
+    </script>
+
+</body>
+</html>

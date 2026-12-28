@@ -1,0 +1,307 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+ <link rel="stylesheet" href="{% static 'offres/style.css' %}">
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunu avenir | accueil</title>
+</head>
+<body>
+    {% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success text-center">
+            {{ message }}
+        </div>
+    {% endfor %}
+     {% endif %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold ms-5" href="#">
+            SUNU AVENIR
+        </a>
+
+        <div class="navbar-nav ms-auto flex-row flex-wrap">
+            <a class="nav-link px-2" href="{% url 'liste_offres' %}#top">
+           Accueil
+         </a>
+            <a class="nav-link px-2" href="#apropos">À propos</a>
+            <a class="nav-link px-2" href="#offres">Offres</a>
+             {% if tableau_bord == 'tableau_bord_etudiant' %}
+            <a class="nav-link px-2" href="{% url 'mes_candidatures' %}">
+                Mes candidatures
+           </a>
+             {% elif tableau_bord == 'tableau_bord_entreprise' %}
+           <a class="nav-link px-2" href="{% url 'candidatures_recues' %}">
+             Candidatures reçues
+            </a>
+           {% endif %}
+            {% if tableau_bord %}
+            <a class="nav-link px-2" href="{% url tableau_bord %}">
+             Tableau de bord
+            </a>
+           {% endif %}
+           {% if user.is_authenticated %}
+
+    <form method="POST" action="{% url 'deconnexion' %}" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="nav-link px-2 bg-transparent border-0 text-white">
+            Déconnexion
+        </button>
+    </form>
+
+{% else %}
+
+    <a class="nav-link px-2" href="{% url 'connexion' %}">Connexion</a>
+    <a class="nav-link px-2" href="{% url 'inscription' %}">Inscription</a>
+
+{% endif %}
+        </div>
+    </div>
+
+</nav>     
+
+
+<!-- Bannière d'accueil -->
+<section class="hero-section">
+    <div class="container-fluid p-0">
+        <div class="row align-items-center">
+
+            <div class="col-md-6 hero-text">
+                <h1 class="hero-title">
+                  <span class="welcome-text">Bienvenue Sur Notre Plateforme</span>
+                  <span class="brand-name">Sunu Avenir</span>
+
+                </h1>
+                 
+                <p>
+                    Construissons ensemble votre avenir professionnel.Découvrez des opportunités de stage et d'emploi
+                </p>
+
+                <a href="#offres" class="btn btn-success">
+                    Découvrir les offres
+                </a>
+            </div>
+
+            <div class="col-md-6 hero-image">
+               <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+               alt="Équipe de jeunes professionnels au travail"
+               class="img-fluid rounded">
+            </div>
+<div id="apropos"></div>
+        </div>
+    </div>
+    
+</section> 
+   
+           <!-- Section À propos -->
+ <section id="apropos" class="about-section">
+    <div class="container">
+
+        <h2>À propos</h2>
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+                <img src="{% static 'offres/images/WhatsApp Image 2026-11-15 at 12.10.08.jpeg' %}"
+                 alt="Équipe professionnelle de Sunu Avenir"
+                 class="about-image">
+            </div>
+
+            <div class="col-md-6 about-text">
+                <p>
+                    Sunu Avenir est une plateforme dédiée à
+                    l'accompagnement des étudiants et des jeunes
+                    diplômés dans leur insertion professionnelle.
+                    Elle facilite l'accès aux opportunités de
+                    stage et d'emploi, tout en permettant aux
+                    entreprises de découvrir de nouveaux talents.
+                    Notre objectif est de créer un lien entre
+                    la formation et le monde professionnel.
+                </p>
+                <p>
+                   Grâce à ses différentes fonctionnalités, Sunu Avenir
+                   facilite la recherche de stages et d'emplois, tout en
+                   permettant aux entreprises de publier leurs offres et
+                   de découvrir de nouveaux talents. Notre ambition est
+                   de favoriser l'insertion professionnelle des jeunes.
+              </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+      <div id="offres"></div>
+
+
+   <section id="offres" class="offers-section">
+    
+    <div class="container ">
+       
+       <h2 class="offers-title text-center">
+           Nos Offres
+       </h2>
+
+       <form method="GET" action="{% url 'liste_offres' %}" class="mb-4">
+
+    <div class="row g-2 justify-content-center">
+
+                <div class="col-md-3">
+            <input
+                type="text"
+                name="secteur"
+                class="form-control"
+                placeholder="Rechercher par secteur..."
+                value="{{ secteur_selectionne }}"
+            >
+        </div>
+
+                    <div class="col-md-3">
+                        <input
+                            type="text"
+                            name="localisation"
+                            class="form-control"
+                            placeholder="Rechercher par localisation..."
+                            value="{{ localisation_selectionnee }}"
+                        >
+                    </div>
+
+            <div class="col-md-3">
+                <select name="type" class="form-select">
+                    <option value="">Tous les types</option>
+                    <option value="Stage" {% if type_selectionne == "Stage" %}selected{% endif %}>
+                        Stage
+                    </option>
+                    <option value="Emploi" {% if type_selectionne == "Emploi" %}selected{% endif %}>
+                        Emploi
+                    </option>
+                </select>
+            </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">
+                <i class="bi bi-search"></i> Rechercher
+            </button>
+        </div>
+
+    </div>
+
+</form>
+
+    <div class="row">
+
+        {% for offre in offres %}
+
+        <div class="col-md-6 col-lg-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    {% if offre.type|lower == "stage" %}
+                       <span class="badge bg-success">STAGE</span>
+                    {% else %}
+                       <span class="badge" style="background-color: #E8C779; color: #174D38;">EMPLOI</span>
+                    {% endif %}
+
+                    <h2 class="card-title">{{ offre.titre }}</h2>
+
+                    <p class="card-text">{{ offre.description }}</p>
+
+                    <p>Type : {{ offre.type }}</p>
+
+                    <p>Localisation : {{ offre.localisation }}</p>
+
+                    <p>Date limite : {{ offre.date_limite|date:"d/m/Y" }}</p>
+                     <p>
+                       <strong>Statut :</strong>
+                      {% if offre.statut == "ouverte" %}
+                       <span class="badge" style="background-color: #E8C779; color: #174D38;">OUVERTE</span>
+                     {% else %}
+                       <span class="badge bg-danger">FERMÉE</span>
+                     {% endif %}
+                  </p>
+                    
+                    {% if tableau_bord == 'tableau_bord_etudiant' and offre.statut == "ouverte" %}
+                    <form method="POST" action="{% url 'postuler' offre.id %}">
+                     {% csrf_token %}
+                     <button type="submit" class="btn btn-success">
+                         Postuler
+                     </button>
+                 </form>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>Aucune offre disponible pour le moment.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+</section>
+
+</body>
+   <footer class="footer-section">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-3">
+                <h4>SUNU AVENIR</h4>
+                <p>Construisons ensemble votre avenir professionnel.</p>
+            </div>
+
+            <div class="col-md-3">
+                <h5>Liens utiles</h5>
+                <a href="#">Accueil</a>
+                <a href="#apropos">À propos</a>
+                <a href="#offres">Nos offres</a>
+            </div>
+
+            <div class="col-md-3">
+               <h5>Contact</h5>
+               <p>Dakar, Sénégal</p>
+               <p>Contactez-nous pour plus d'informations.</p>
+               <p style="display: flex; align-items: center; gap: 8px;">
+                   <i class="bi bi-envelope"></i>
+                    <a href="mailto:SunuAvenir@gmail.com">SunuAvenir@gmail.com</a>
+               </p>
+           </div>
+
+        <div class="col-md-3">
+    <h5>Suivez-nous</h5>
+
+    <div class="social-icons">
+        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+    </div>
+</div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="footer-copy">
+            © 2026 Sunu Avenir. Tous droits réservés. <br>
+    
+            Une passerelle entre les talents, les entreprises
+            et les opportunités professionnelles.
+
+        </p>
+    </div>
+</footer>
+</html>

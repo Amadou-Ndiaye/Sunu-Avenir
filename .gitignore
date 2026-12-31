@@ -1,8 +1,36 @@
+# Python
 __pycache__/
 *.py[cod]
+*.pyo
+
+# Environnements virtuels
 env/
 venv/
+.venv/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Bases de données locales
 db.sqlite3
+*.sqlite3
+
+# Fichiers médias et fichiers statiques générés
 media/
 staticfiles/
-.env
+
+# Logs et fichiers temporaires
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE et éditeurs
+.vscode/
+.idea/
+
+# Système
+.DS_Store
+Thumbs.db
